@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Performance</title>
+</head>
+<body>
+
+    <h2>Edit Student Performance</h2>
+
+    <h3>{{ student.name }} (ID: {{ student.id }})</h3>
+
+    <form method="POST">
+
+        <label>Attendance:</label>
+        <input type="number" name="attendance"
+               min="0" max="100" step="any"
+               value="{{ performance.attendance }}" required>
+
+        <br><br>
+
+        <label>Study Hours:</label>
+        <input type="number" name="study_hours"
+               min="0" step="any"
+               value="{{ performance.study_hours }}" required>
+
+        <br><br>
+
+        <label>Previous Marks:</label>
+        <input type="number" name="previous_marks"
+               min="0" max="100" step="any"
+               value="{{ performance.previous_marks }}" required>
+
+        <br><br>
+
+        <button type="submit">Update Performance</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('performance_records') }}">
+        Back to Records
+    </a>
+
+</body>
+</html>

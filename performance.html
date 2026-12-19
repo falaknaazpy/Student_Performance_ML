@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance</title>
+</head>
+<body>
+
+    <h2>Student Performance Prediction</h2>
+
+    <form method="POST" action="/predict">
+
+        <label>Select Student:</label>
+
+        <select name="student_id" required>
+            <option value="">Choose Student</option>
+
+            {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.id }} - {{ student.name }} ({{ student.course }})
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Attendance (%):</label>
+        <input type="number" name="attendance"
+               min="0" max="100" step="any" required>
+
+        <br><br>
+
+        <label>Study Hours:</label>
+        <input type="number" name="study_hours"
+               min="0" step="any" required>
+
+        <br><br>
+
+        <label>Previous Marks:</label>
+        <input type="number" name="previous_marks"
+               min="0" max="100" step="any" required>
+
+        <br><br>
+
+        <button type="submit">Predict Performance</button>
+
+    </form>
+
+</body>
+</html>

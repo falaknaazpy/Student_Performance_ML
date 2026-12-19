@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+</head>
+<body>
+
+    <h2>Student Performance Result</h2>
+
+    <h3>Student Details</h3>
+
+    <p>Student ID: {{ student.id }}</p>
+    <p>Name: {{ student.name }}</p>
+    <p>Course: {{ student.course }}</p>
+
+    <h2>Predicted Exam Score: {{ prediction }}</h2>
+
+    <a href="{{ url_for('performance_form') }}">
+        Predict Another Student
+    </a>
+
+    <br><br>
+
+    <a href="{{ url_for('home') }}">
+        Back to Home
+    </a>
+
+</body>
+</html>
